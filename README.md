@@ -2,7 +2,7 @@
 
 **Portfolio optimization with a Twitter sentiment index: a Black-Litterman overlay tested on 48,611 tweets and 15 econometric tests.**
 
-Master 2 Financial Economics thesis — Université Paris 1 Panthéon-Sorbonne, supervised by Prof. Jean-Bernard Chatelain.
+Master 2 Financial Economics thesis - Université Paris 1 Panthéon-Sorbonne, supervised by Prof. Jean-Bernard Chatelain.
 
 [**Interactive summary**](https://master-thesis-battesti.lovable.app) · [**Full thesis (PDF)**](thesis/From_Tweets_to_Trade_Battesti_2026.pdf)
 
@@ -10,17 +10,17 @@ Master 2 Financial Economics thesis — Université Paris 1 Panthéon-Sorbonne, 
 
 ## The question
 
-Does a sentiment index built from financial tweets significantly improve the risk-adjusted performance of a Black-Litterman portfolio, relative to a passive benchmark, a naive 1/N strategy, and — the decisive comparison — the same Black-Litterman model without any Twitter view?
+Does a sentiment index built from financial tweets significantly improve the risk-adjusted performance of a Black-Litterman portfolio, relative to a passive benchmark, a naive 1/N strategy, and the same Black-Litterman model without any Twitter view?
 
 ## The answer
 
 **No, and the value of this work is in showing precisely why.**
 
-The FinBERT signal is stationary (ADF p < 0.001 on all five assets) but carries no exploitable predictive content: no Granger causality at any lag, predictive R² below 0.2%, and a directional hit rate of 46.2% — below chance. The BL-Twitter portfolio ends the two-year backtest at 104.07 against 101.41 for the same model without the signal, but sub-period decomposition attributes that gap entirely to a **geometric compounding effect** built in 2022, not to signal quality. Run the same 2023 return off the same capital base and the overlay *destroys* value.
+The FinBERT signal is stationary (ADF p < 0.001 on all five assets) but carries no exploitable predictive content: no Granger causality at any lag, predictive R² below 0.2%, and a directional hit rate of 46.2%, below chance. The BL-Twitter portfolio ends the two-year backtest at 104.07 against 101.41 for the same model without the signal, but sub-period decomposition attributes that gap entirely to a **geometric compounding effect** built in 2022, not to signal quality. Run the same 2023 return off the same capital base and the overlay *destroys* value.
 
 The binding constraint is corpus density: 15–25 tweets per asset per day, against 9.8M tweets in Bollen, Mao & Zeng (2011) and 3M in Greyling & Rossouw (2022). At that density, estimation variance dominates the signal, and James-Stein shrinkage mitigates but cannot repair it.
 
-> Demonstrating rigorously that a signal does *not* work, and explaining exactly why, is as valuable as finding one that does. This thesis does not conclude that Twitter sentiment is unusable — it defines the density, stability and non-redundancy conditions a future implementation would need to meet.
+> Demonstrating rigorously that a signal does *not* work, and explaining exactly why, is as valuable as finding one that does. This thesis does not conclude that Twitter sentiment is unusable, it defines the density, stability and non-redundancy conditions a future implementation would need to meet.
 
 ### Headline results (2022-01-01 → 2023-12-31, 497 trading days, net of costs)
 
@@ -36,13 +36,13 @@ The binding constraint is corpus density: 15–25 tweets per asset per day, agai
 | 2022 (bear) | −28.87% (SR −0.99) | −32.30% (SR −1.11) | **+0.118** |
 | 2023 (bull) | +45.26% (SR +1.92) | +48.66% (SR +2.10) | **−0.177** |
 
-The sign flip between regimes is the most analytically interesting result in the thesis — and, with only 9 tactical interventions over two years, the one most in need of a longer sample before it can be called an effect rather than noise.
+The sign flip between regimes is the most analytically interesting result in the thesis and, with only 9 tactical interventions over two years, the one most in need of a longer sample before it can be called an effect rather than noise.
 
 ---
 
 ## Method
 
-**Signal — eight strictly causal transformations.** No step at date *t* uses information posted after *t*; an earlier version of the pipeline computed the shrinkage prior on the full-period mean, introducing look-ahead bias. That error was identified, corrected, and the signal fully regenerated.
+**Signal : eight strictly causal transformations.** No step at date *t* uses information posted after *t*; an earlier version of the pipeline computed the shrinkage prior on the full-period mean, introducing look-ahead bias. That error was identified, corrected, and the signal fully regenerated.
 
 | # | Step | Detail |
 |---|---|---|
@@ -57,7 +57,7 @@ The sign flip between regimes is the most analytically interesting result in the
 
 **κ calibration.** Rather than picking a shrinkage constant by convention, κ is estimated from the data: for each asset, trading days are split at the median tweet count, and κ* is the ratio of raw-score variance on low-volume days to variance on high-volume days — an estimate of the share of dispersion attributable to sampling noise. Median κ* = 1.46 across the five assets (0.90 for BASF to 2.53 for CRH), hence κ = 1.5.
 
-**Portfolio — two-layer Black-Litterman** (Grinold & Kahn, 2000). A strategic layer rebalances every 21 trading days; a tactical layer fires only when max |z| > 1.5. Both are filtered through a tolerance corridor (10% BL-Twitter, 5% Prior). Σ is estimated by Ledoit-Wolf shrinkage on a 63-day rolling window, δ by reverse optimisation clipped to [1.0, 10.0], view confidence by Idzorek's method scaled to daily tweet volume, τ = 0.05, max-Sharpe with L2 regularisation (γ = 0.5) via PyPortfolioOpt. Transaction costs: 10 bps one-way.
+**Portfolio : two-layer Black-Litterman** (Grinold & Kahn, 2000). A strategic layer rebalances every 21 trading days; a tactical layer fires only when max |z| > 1.5. Both are filtered through a tolerance corridor (10% BL-Twitter, 5% Prior). Σ is estimated by Ledoit-Wolf shrinkage on a 63-day rolling window, δ by reverse optimisation clipped to [1.0, 10.0], view confidence by Idzorek's method scaled to daily tweet volume, τ = 0.05, max-Sharpe with L2 regularisation (γ = 0.5) via PyPortfolioOpt. Transaction costs: 10 bps one-way.
 
 **Tests.** Ten on the signal (ADF, Jarque-Bera, Granger, multi-horizon OLS-HAC, lagged correlations, Chow, event study, binomial, tail asymmetry, pooled binomial) and five on the portfolios (Ledoit-Wolf bootstrap Sharpe, Jensen alpha HAC, rolling Sharpe, Kolmogorov-Smirnov, Mann-Whitney). Each is mapped to one of the four research hypotheses in `src/09_econometric_tests.py`.
 
@@ -81,7 +81,7 @@ The sign flip between regimes is the most analytically interesting result in the
 ├── data/
 │   ├── raw/          prices_yahoo_python.csv, market_caps_monthly.csv
 │   ├── interim/      intermediate artefacts (gitignored)
-│   └── processed/    signal_final_FinBERT.csv — the signal used by the backtest
+│   └── processed/    signal_final_FinBERT.csv the signal used by the backtest
 ├── outputs/          figures, metrics and logs written by the scripts
 └── thesis/           full PDF
 ```
@@ -119,10 +119,10 @@ Every constraint below is measured and carried through the analysis rather than 
 
 ## Next steps the results make priority
 
-1. **Markov regime-switching overlay** — activate the tactical layer only in bear regimes, testing the +0.118 / −0.177 asymmetry formally rather than observing it.
-2. **Rolling κ** — the optimal shrinkage varies from 0.90 to 2.53 across assets and plausibly over time; a 63-day rolling estimate would adapt it, at an overfitting cost requiring out-of-sample control.
-3. **Lift the density constraint** — 30–50 assets filtered at 50+ tweets/day via the paid API. This is the prerequisite for everything else.
-4. **Out-of-sample validation on 2024** — the cheapest decisive test of whether any of this generalises.
+1. **Markov regime-switching overlay** : activate the tactical layer only in bear regimes, testing the +0.118 / −0.177 asymmetry formally rather than observing it.
+2. **Rolling κ** : the optimal shrinkage varies from 0.90 to 2.53 across assets and plausibly over time; a 63-day rolling estimate would adapt it, at an overfitting cost requiring out-of-sample control.
+3. **Lift the density constraint** : 30–50 assets filtered at 50+ tweets/day via the paid API. This is the prerequisite for everything else.
+4. **Out-of-sample validation on 2024** : the cheapest decisive test of whether any of this generalises.
 
 ## Stack
 
@@ -130,7 +130,7 @@ Python · pandas · NumPy · statsmodels · scikit-learn (Ledoit-Wolf) · PyPort
 
 ## Author
 
-**Raphaël Battesti** — M2 Financial Economics, Paris 1 Panthéon-Sorbonne · currently M1 Data & AI for Finance (Mines Paris PSL × Albert School), looking for a quantitative finance apprenticeship.
+**Raphaël Battesti** M2 Financial Economics, Paris 1 Panthéon-Sorbonne · currently M1 Data & AI for Finance (Mines Paris PSL × Albert School), looking for a quantitative finance apprenticeship.
 
 [LinkedIn](https://www.linkedin.com/in/raphael-battesti/) · [Email](mailto:raphaelbattesti@icloud.com)
 
